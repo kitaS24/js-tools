@@ -1,3 +1,19 @@
+function layoutJson(arr){
+  let x={};
+for (let i = 0; i < arr.length; i++) {
+  if(arr[i][0]!=""){
+    if(arr[i].length>=3){
+      x[arr[i][0]]=[arr[i][1],arr[i][2]];
+    }else{
+      x[arr[i][0]]=[arr[i][1]];
+    }
+  }
+  
+}
+return x;
+}
+
+
 function manageStyle(sel,style,type){
     let s = ["container-sm","container-md","container-lg","container-xl","container-xxl","w-100"];
     let col={
@@ -113,9 +129,11 @@ class Card {
     let u1=createUnique();
     $(selector).append("<div id='"+u1+"'></div>");
     manageStyle("#"+u1,this.style);
+    let ra=[];
     for (let i = 0; i < this.inner.length; i++) {
-        this.inner[i].append("#"+u1);
+        ra=ra.concat(this.inner[i].append("#"+u1));
     }
+    return ra;
   }
 }
 
@@ -148,6 +166,7 @@ class Row {
     $("#"+u1).addClass("row");
     if(this.style.element.padding!=true){$("#"+u1).css({"margin-left":"0px","margin-right":"0px"});}
     manageStyle("#"+u1,this.style);
+    let ra=[];
     for (let i = 0; i < this.inner.length; i++) {
       let u2=createUnique();
       $("#"+u1).append("<div id='"+u2+"'></div>");
@@ -155,10 +174,11 @@ class Row {
       if(this.style.element.padding!=true){$("#"+u2).css({"padding-left":"0px","padding-right":"0px"});}
       if(this.inner[i]){
         for(let j = 0; j < this.inner[i].length; j++) {
-          this.inner[i][j].append("#"+u2);
+          ra=ra.concat(this.inner[i][j].append("#"+u2));
         }
       }
     }
+    return ra;
   }
 }
 
@@ -185,6 +205,7 @@ class Text {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
     }
   }
 }
@@ -213,6 +234,146 @@ class Button {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+
+class Checkbox {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    
+    if(st!=undefined){
+      this.style=st;
+    }else{
+      this.style={};
+    
+    }
+    if(this.style.element==undefined){this.style.element={};}
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u0=createUnique();
+    let u1=createUnique();
+    let u2=createUnique();
+    $(selector).append("<div id='"+u0+"'></div>");
+    if(this.style.element.disabled==true){
+      $("#"+u0).append("<input type='checkbox' class='form-check-input' id='"+u1+"' name='"+u1+"' disabled>");
+    }else{
+      $("#"+u0).append("<input type='checkbox' class='form-check-input' id='"+u1+"' name='"+u1+"'>");
+    }
+    $("#"+u0).append("<label id='"+u2+"' for='"+u1+"' class='form-check-label'></label>");
+    $("#"+u0).addClass("form-check");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u2).html(this.contence);
+      return [[this.name,["#"+u1,"#"+u2]]];
+    }
+  }
+}
+
+class Toggle {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    
+    if(st!=undefined){
+      this.style=st;
+    }else{
+      this.style={};
+    
+    }
+    if(this.style.element==undefined){this.style.element={};}
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u0=createUnique();
+    let u1=createUnique();
+    let u2=createUnique();
+    $(selector).append("<div id='"+u0+"'></div>");
+    if(this.style.element.disabled==true){
+      $("#"+u0).append("<input type='checkbox' class='form-check-input' id='"+u1+"' name='"+u1+"' disabled>");
+    }else{
+      $("#"+u0).append("<input type='checkbox' class='form-check-input' id='"+u1+"' name='"+u1+"'>");
+    }
+    $("#"+u0).append("<label id='"+u2+"' for='"+u1+"' class='form-check-label'></label>");
+    $("#"+u0).addClass("form-check form-switch");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u2).html(this.contence);
+      return [[this.name,["#"+u1,"#"+u2]]];
+    }
+  }
+}
+
+
+class InputText {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    
+    if(st!=undefined){
+      this.style=st;
+    }else{
+      this.style={};
+    
+    }
+    if(this.style.element==undefined){this.style.element={};}
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u0=createUnique();
+    let u1=createUnique();
+    let u2=createUnique();
+    let u3=createUnique();
+    $(selector).append("<div id='"+u0+"'></div>");
+    $("#"+u0).append("<span id='"+u1+"'></span>");
+    $("#"+u0).append("<input id='"+u2+"'>");
+    $("#"+u0).append("<span id='"+u3+"'></span>");
+
+    $("#"+u0).addClass("input-group");
+    $("#"+u1).addClass("input-group-text");
+    $("#"+u2).addClass("form-control");
+    $("#"+u3).addClass("input-group-text");
+
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      if(this.contence.prefix ==undefined){
+        $("#"+u1).css({"display":"none"});
+      }else{
+        $("#"+u1).html(this.contence.prefix);
+      }
+      if(this.contence.postfix ==undefined){
+        $("#"+u3).css({"display":"none"});
+      }else{
+        $("#"+u3).html(this.contence.postfix);
+      }
+      return [[this.name,["#"+u1,"#"+u2,"#"+u3]]];
     }
   }
 }

@@ -44,8 +44,11 @@ app = new Card("",{border:2,bordercolor:"black",size:0});
 let rows1 = new Row("");
 let rows2 = new Row("");
 let text = [new Text("",{background:"red"},"Hello"),new Text("",{background:"green"},","),new Text("",{background:"black"},"World")];
-let buttonApply = new Button("",{background:"green",size:5},"Apply");
-let buttonDelete = new Button("",{border:1,bordercolor:"red",size:5,text:"red"},"DELETE");
+let buttonApply = new Button("a",{background:"green",size:5},"Apply");
+let buttonDelete = new Button("b",{border:1,bordercolor:"red",size:5,text:"red"},"DELETE");
+let checkboxToS = new Checkbox("ToS",{element:{disabled:true}},"I consent to ToS");
+let toggleToS = new Toggle("ToS",{},"I consent to ToS");
+let i_text = new InputText("c",{},{prefix:"tel"});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -53,10 +56,14 @@ rows1.addElement(text[1],1);
 rows1.addElement(text[2],2);
 
 rows2.addElement(buttonApply,0);
-
 rows2.addElement(buttonDelete,2);
+app.addElement(checkboxToS);
+app.addElement(toggleToS);
+app.addElement(i_text);
 
 //draw
-app.append("body");
-
+let index=layoutJson(app.append("body"));
+app.append("body")
+app.append("body")
+console.log(index);
  });
