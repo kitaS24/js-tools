@@ -36,19 +36,27 @@ $(chatSideBarRecent).html("this is Recent");
 */
 
 
+setDarkMode(true);
 
 
 
-
-app = new Card("",{border:2,bordercolor:"black",size:0});
+app = new Card("",{border:2,bordercolor:"black",size:1});
 let rows1 = new Row("");
 let rows2 = new Row("");
 let text = [new Text("",{background:"red"},"Hello"),new Text("",{background:"green"},","),new Text("",{background:"black"},"World")];
 let buttonApply = new Button("a",{background:"green",size:5},"Apply");
 let buttonDelete = new Button("b",{border:1,bordercolor:"red",size:5,text:"red"},"DELETE");
-let checkboxToS = new Checkbox("ToS",{element:{disabled:true}},"I consent to ToS");
-let toggleToS = new Toggle("ToS",{},"I consent to ToS");
+let checkboxToS = new Checkbox("ToS",{text:"red"},"I consent to ToS");
+let toggleToS = new Toggle("ToS",{text:"red"},"I consent to ToS");
 let i_text = new InputText("c",{},{prefix:"tel"});
+let sampleimage = new Image("img",{},"https://picsum.photos/200");
+let hr = new Hr("",{});
+let testButton = new Button("a",{background:"blue",size:1},"Test Button");
+let alert = new Alert("",{element:{dismiss:true},background:"red"});
+let alertBody = new Text("alertBody",{},"<strong>This</strong> is an alert!");
+let space = new YSpace("",{},"10em");
+let btng = new ButtonGroup("",{});
+let spinner = new Spinner("",{align:"right"});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -60,6 +68,19 @@ rows2.addElement(buttonDelete,2);
 app.addElement(checkboxToS);
 app.addElement(toggleToS);
 app.addElement(i_text);
+app.addElement(sampleimage);
+app.addElement(hr);
+app.addElement(sampleimage);
+btng.addElement(testButton);
+btng.addElement(testButton);
+btng.addElement(testButton);
+app.addElement(btng);
+alert.addElement(alertBody);
+app.addElement(alert);
+app.addElement(spinner);
+app.addElement(space);
+
+
 
 //draw
 let index=layoutJson(app.append("body"));

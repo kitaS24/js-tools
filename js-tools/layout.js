@@ -13,6 +13,14 @@ for (let i = 0; i < arr.length; i++) {
 return x;
 }
 
+function setDarkMode(b){
+  if(b==true){
+    $("html").attr("data-bs-theme","dark");
+  }else{
+    $("html").attr("data-bs-theme","white");
+  }
+}
+
 
 function manageStyle(sel,style,type){
     let s = ["container-sm","container-md","container-lg","container-xl","container-xxl","w-100"];
@@ -24,7 +32,27 @@ function manageStyle(sel,style,type){
         "red":"text-bg-danger",
         "gray":"text-bg-secondary",
         "black":"text-bg-dark",
-        "white":"text-bg-light"
+        "white":"text-bg-light",
+
+        "success":"text-bg-success",
+        "warning":"text-bg-warning",
+        "danger":"text-bg-danger",
+        "info":"text-bg-info"
+    };
+    let alert={
+        "blue":"alert-primary",
+        "green":"alert-success",
+        "cyan":"alert-info",
+        "yellow":"alert-warning",
+        "red":"alert-danger",
+        "gray":"alert-secondary",
+        "black":"alert-dark",
+        "white":"alert-light",
+
+        "success":"alert-success",
+        "warning":"alert-warning",
+        "danger":"alert-danger",
+        "info":"alert-info"
     };
     let textcol={
         "blue":"text-primary",
@@ -34,7 +62,12 @@ function manageStyle(sel,style,type){
         "red":"text-danger",
         "gray":"text-secondary",
         "black":"text-dark",
-        "white":"text-light"
+        "white":"text-light",
+
+        "success":"text-success",
+        "warning":"text-warning",
+        "danger":"text-danger",
+        "info":"text-info"
     };
     let buttoncol={def:{
         "blue":"btn-primary",
@@ -44,7 +77,13 @@ function manageStyle(sel,style,type){
         "red":"btn-danger",
         "gray":"btn-secondary",
         "black":"btn-dark",
-        "white":"btn-light"},
+        "white":"btn-light",
+      
+        "success":"btn-success",
+        "warning":"btn-warning",
+        "danger":"btn-danger",
+        "info":"btn-info"
+      },
         outline:{
           "blue":"btn-outline-primary",
         "green":"btn-outline-success",
@@ -53,7 +92,12 @@ function manageStyle(sel,style,type){
         "red":"btn-outline-danger",
         "gray":"btn-outline-secondary",
         "black":"btn-outline-dark",
-        "white":"btn-outline-light"
+        "white":"btn-outline-light",
+
+        "success":"btn-outline-success",
+        "warning":"btn-outline-warning",
+        "danger":"btn-outline-danger",
+        "info":"btn-outline-info"
         }
     };
     
@@ -66,21 +110,38 @@ function manageStyle(sel,style,type){
         "red":"border-danger",
         "gray":"border-secondary",
         "black":"border-dark",
-        "white":"border-light"
+        "white":"border-light",
+
+        "success":"border-success",
+        "warning":"border-warning",
+        "danger":"border-danger",
+        "info":"border-info"
     };
+/*
+    let align={"left":"position-absolute start-0",
+      "center":"position-absolute start-50",
+      "right":"position-absolute end-0"
+    }*/
     $(sel).addClass(s[style.size]);
 
-    if(type=="button"){
-      if(buttoncol[style.background]!=undefined){
-          $(sel).addClass(buttoncol[style.background]);
+    if(type!="-bg"){
+      if(type=="button"){
+        if(buttoncol.def[style.background]!=undefined){
+            $(sel).addClass(buttoncol.def[style.background]);
+            $(sel).addClass(col[style.background]);
+        }else{
+            $(sel).css({"background-color":style.background});
+        }
       }else{
-          $(sel).css({"background-color":style.background});
-      }
-    }else{
-      if(col[style.background]!=undefined){
-          $(sel).addClass(col[style.background]);
-      }else{
-          $(sel).css({"background-color":style.background});
+        if(type=="alert"){
+          $(sel).addClass(alert[style.background]);
+        }else{
+          if(col[style.background]!=undefined){
+              $(sel).addClass(col[style.background]);
+          }else{
+              $(sel).css({"background-color":style.background});
+          }
+        }
       }
     }
 
@@ -104,6 +165,12 @@ function manageStyle(sel,style,type){
             $(sel).addClass("rounded-pill");
         }
     }
+    /*
+    if(style.align !=undefined){
+      if(align[style.align]!=undefined){
+        $(sel).addClass(align[style.align]);
+      }
+    }*/
 }
 
 
@@ -227,7 +294,7 @@ class Button {
 
   append(selector){
     let u1=createUnique();
-    $(selector).append("<button id='"+u1+"'></button>");
+    $(selector).append("<button id='"+u1+"'></button><br>");
     manageStyle("#"+u1,this.style,"button");
     $("#"+u1).addClass("btn");
     
@@ -272,6 +339,7 @@ class Checkbox {
     $("#"+u0).append("<label id='"+u2+"' for='"+u1+"' class='form-check-label'></label>");
     $("#"+u0).addClass("form-check");
     manageStyle("#"+u1,this.style);
+    manageStyle("#"+u2,this.style,"-bg");
     
     //this is a leaf node
     if(this.contence !=undefined){
@@ -314,6 +382,7 @@ class Toggle {
     $("#"+u0).append("<label id='"+u2+"' for='"+u1+"' class='form-check-label'></label>");
     $("#"+u0).addClass("form-check form-switch");
     manageStyle("#"+u1,this.style);
+    manageStyle("#"+u2,this.style,"-bg");
     
     //this is a leaf node
     if(this.contence !=undefined){
@@ -360,6 +429,8 @@ class InputText {
     $("#"+u3).addClass("input-group-text");
 
     manageStyle("#"+u1,this.style);
+    manageStyle("#"+u2,this.style);
+    manageStyle("#"+u3,this.style);
     
     //this is a leaf node
     if(this.contence !=undefined){
@@ -375,5 +446,194 @@ class InputText {
       }
       return [[this.name,["#"+u1,"#"+u2,"#"+u3]]];
     }
+  }
+}
+
+class Image {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<image id='"+u1+"'></image><br>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).attr("src",this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+
+class Br {
+
+  constructor(name) {
+    //this.inner=[];
+    this.name = name;
+  }
+
+  append(selector){
+    $(selector).append("<br>");
+    return [["",[]]];
+  }
+}
+
+class Hr {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    $(selector).append("<hr>");
+    return [["",[]]];
+  }
+}
+
+
+class Alert {
+
+  constructor(name,st,contence) {
+    this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    //if(st!=undefined){
+      this.style=st;
+    //}
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  addElement(el){
+    this.inner.push(el);
+  }
+
+  append(selector){
+    if(this.style.element==undefined){this.style.element={};}
+
+    let u1=createUnique();
+    $(selector).append("<div id='"+u1+"'></div>");
+    $("#"+u1).addClass("alert");
+    if(this.style.element.dismiss==true){
+      $("#"+u1).addClass("alert-dismissible fade show");
+
+      $("#"+u1).append("<button type='button' class='btn-close' data-bs-dismiss='alert'></button>");
+    }
+    manageStyle("#"+u1,this.style,"alert");
+    
+
+    //this is a node
+    let ra=[];
+    for (let i = 0; i < this.inner.length; i++) {
+        ra=ra.concat(this.inner[i].append("#"+u1));
+    }
+    return ra;
+  }
+}
+
+class YSpace {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<div id='"+u1+"'></div>");
+    $("#"+u1).css({"height":this.contence});
+    return [[this.name,["#"+u1]]];
+  }
+}
+
+class ButtonGroup {
+
+  constructor(name,st,contence) {
+    this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    //if(st!=undefined){
+      this.style=st;
+    //}
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  addElement(el){
+    this.inner.push(el);
+  }
+
+  append(selector){
+    if(this.style.element==undefined){this.style.element={};}
+
+    let u1=createUnique();
+    $(selector).append("<div id='"+u1+"'></div>");
+    $("#"+u1).addClass("btn-group");
+    manageStyle("#"+u1,this.style,"alert");
+    
+
+    //this is a node
+    let ra=[];
+    for (let i = 0; i < this.inner.length; i++) {
+        ra=ra.concat(this.inner[i].append("#"+u1));
+    }
+    return ra;
+  }
+}
+
+class Spinner {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  style(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<div id='"+u1+"'></div>");
+    manageStyle("#"+u1,this.style);
+    $("#"+u1).addClass("spinner-border");
+    return [[this.name,["#"+u1]]];
   }
 }

@@ -16,3 +16,4 @@
 | Row      | .element.padding  | boolean | adds padding if true |
 | Checkbox | .element.disabled | boolean | disabled element     |
 | Toggle   | .element.disabled | boolean | disabled element     |
+| Alert    | .element.dismiss  | boolean | enable dismissable   |
