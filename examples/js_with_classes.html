@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../thirdparty/bootstrap.min.css" rel="stylesheet">
+    <script src="../thirdparty/bootstrap.bundle.min.js"></script>
+    <script src="../thirdparty/jquery-3.7.1.js"></script>
+    <script src="../js-tools/js-tools-core.js"></script>
+    <script src="../js-tools/layout.js"></script>
+    
+    <title>Example 5. use with JS</title>
+</head>
+<body>
+    
+</body>
+<script>
+    //wait for jQ to load
+    $(document).ready(function(){
+
+        //the best way to use this library is to wrap the UI generation code in a class
+        //This way there can be multiple instances of the same element
+        class CounterClass{
+            constructor(start,selector){
+
+                this.count=start;
+
+                //define all the elements that are going to be used
+                //giving elements names to use then with jQ later
+                let card = new Card("",{size:0});
+                let row = new Row("",{});
+                let buttonRow = new Row("",{});
+                let header = new Header("",{textalign:"center"},"Heading 1");
+                let counter = new Header2("counter",{},"0");
+                let button = new Button("increment",{background:"primary",size:5},"increment counter");
+                let buttonDec = new Button("decrement",{background:"red",size:5},"decrement counter");
+
+                //adding the header and paragraph to the card
+                card.addElement(header);
+                row.addElement(counter,0);
+                buttonRow.addElement(buttonDec,0);
+                buttonRow.addElement(button,1);
+                row.addElement(buttonRow,1);
+                card.addElement(row);
+                card.addElement(new Hr("",{}));
+
+                //draw and get selectors for the elements
+                let index =layoutJson(card.append(selector));
+
+                $(index.increment[0]).click(()=>{
+                    this.count++;
+                    $(index.counter[0]).html(this.count);
+                });
+                $(index.decrement[0]).click(()=>{
+                    this.count--;
+                    $(index.counter[0]).html(this.count);
+                });
+            }
+
+            
+        }
+        
+        //add
+        let x=[];
+        for (let i = 0; i < 5; i++) {
+            x.push(new CounterClass(0,"body"));
+        }
+        
+
+    })
+</script>
+</html>

@@ -2,11 +2,7 @@ function layoutJson(arr){
   let x={};
 for (let i = 0; i < arr.length; i++) {
   if(arr[i][0]!=""){
-    if(arr[i].length>=3){
-      x[arr[i][0]]=[arr[i][1],arr[i][2]];
-    }else{
-      x[arr[i][0]]=[arr[i][1]];
-    }
+    x[arr[i][0]]=arr[i][1];
   }
   
 }
@@ -34,6 +30,7 @@ function manageStyle(sel,style,type){
         "black":"text-bg-dark",
         "white":"text-bg-light",
 
+        "primary":"text-bg-primary",
         "success":"text-bg-success",
         "warning":"text-bg-warning",
         "danger":"text-bg-danger",
@@ -49,6 +46,7 @@ function manageStyle(sel,style,type){
         "black":"alert-dark",
         "white":"alert-light",
 
+        "primary":"alert-primary",
         "success":"alert-success",
         "warning":"alert-warning",
         "danger":"alert-danger",
@@ -64,6 +62,7 @@ function manageStyle(sel,style,type){
         "black":"text-dark",
         "white":"text-light",
 
+        "primary":"text-primary",
         "success":"text-success",
         "warning":"text-warning",
         "danger":"text-danger",
@@ -79,6 +78,7 @@ function manageStyle(sel,style,type){
         "black":"btn-dark",
         "white":"btn-light",
       
+        "primary":"btn-primary",
         "success":"btn-success",
         "warning":"btn-warning",
         "danger":"btn-danger",
@@ -94,6 +94,7 @@ function manageStyle(sel,style,type){
         "black":"btn-outline-dark",
         "white":"btn-outline-light",
 
+        "primary":"btn-outline-primary",
         "success":"btn-outline-success",
         "warning":"btn-outline-warning",
         "danger":"btn-outline-danger",
@@ -112,16 +113,17 @@ function manageStyle(sel,style,type){
         "black":"border-dark",
         "white":"border-light",
 
+        "primary":"border-primary",
         "success":"border-success",
         "warning":"border-warning",
         "danger":"border-danger",
         "info":"border-info"
     };
-/*
-    let align={"left":"position-absolute start-0",
-      "center":"position-absolute start-50",
-      "right":"position-absolute end-0"
-    }*/
+
+    let align={/*"left":"position-absolute start-0",*/
+      "center":"text-center"
+      /*"right":"position-absolute end-0"*/
+    }
     $(sel).addClass(s[style.size]);
 
     if(type!="-bg"){
@@ -171,6 +173,10 @@ function manageStyle(sel,style,type){
         $(sel).addClass(align[style.align]);
       }
     }*/
+
+      if(style.textalign=="center"){
+        $(sel).addClass("text-center");
+      }
 }
 
 
@@ -184,7 +190,7 @@ class Card {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -216,7 +222,7 @@ class Row {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -228,6 +234,7 @@ class Row {
   }
 
   append(selector){
+    if(this.style.element==undefined){this.style.element={};}
     let u1=createUnique();
     $(selector).append("<div id='"+u1+"'></div>");
     $("#"+u1).addClass("row");
@@ -260,7 +267,7 @@ class Text {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -288,7 +295,7 @@ class Button {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -317,16 +324,15 @@ class Checkbox {
       this.style=st;
     }else{
       this.style={};
-    
     }
-    if(this.style.element==undefined){this.style.element={};}
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
   append(selector){
+    if(this.style.element==undefined){this.style.element={};}
     let u0=createUnique();
     let u1=createUnique();
     let u2=createUnique();
@@ -360,16 +366,15 @@ class Toggle {
       this.style=st;
     }else{
       this.style={};
-    
     }
-    if(this.style.element==undefined){this.style.element={};}
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
   append(selector){
+    if(this.style.element==undefined){this.style.element={};}
     let u0=createUnique();
     let u1=createUnique();
     let u2=createUnique();
@@ -404,16 +409,15 @@ class InputText {
       this.style=st;
     }else{
       this.style={};
-    
     }
-    if(this.style.element==undefined){this.style.element={};}
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
   append(selector){
+    if(this.style.element==undefined){this.style.element={};}
     let u0=createUnique();
     let u1=createUnique();
     let u2=createUnique();
@@ -427,6 +431,10 @@ class InputText {
     $("#"+u1).addClass("input-group-text");
     $("#"+u2).addClass("form-control");
     $("#"+u3).addClass("input-group-text");
+
+    if(this.contence.type !=undefined){
+      $("#"+u2).attr("type",this.contence.type);
+    }
 
     manageStyle("#"+u1,this.style);
     manageStyle("#"+u2,this.style);
@@ -460,7 +468,7 @@ class Image {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -492,16 +500,15 @@ class Br {
 
 class Hr {
 
-  constructor(name,st,contence) {
+  constructor(name,st) {
     //this.inner=[];
     this.name = name;
-    this.contence = contence;
     if(st!=undefined){
       this.style=st;
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -523,7 +530,7 @@ class Alert {
     //}
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -565,7 +572,7 @@ class YSpace {
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -588,7 +595,7 @@ class ButtonGroup {
     //}
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -616,16 +623,15 @@ class ButtonGroup {
 
 class Spinner {
 
-  constructor(name,st,contence) {
+  constructor(name,st) {
     //this.inner=[];
     this.name = name;
-    this.contence = contence;
     if(st!=undefined){
       this.style=st;
     }
   }
 
-  style(json){
+  setStyle(json){
     this.style=json;
   }
 
@@ -635,5 +641,169 @@ class Spinner {
     manageStyle("#"+u1,this.style);
     $("#"+u1).addClass("spinner-border");
     return [[this.name,["#"+u1]]];
+  }
+}
+
+class Header {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h1 id='"+u1+"'></h1>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+
+class Header2 {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h2 id='"+u1+"'></h2>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+class Header3 {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h3 id='"+u1+"'></h3>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+class Header4 {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h4 id='"+u1+"'></h4>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+class Header5 {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h5 id='"+u1+"'></h5>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+class Header6 {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<h6 id='"+u1+"'></h6>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
   }
 }

@@ -14,4 +14,4 @@ function createUnique(){
   
 
 window.parse = createUnique();
-window.parse = clamp(num,min,max);
+window.parse = clamp();

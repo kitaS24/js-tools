@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../thirdparty/bootstrap.min.css" rel="stylesheet">
+    <script src="../thirdparty/bootstrap.bundle.min.js"></script>
+    <script src="../thirdparty/jquery-3.7.1.js"></script>
+    <script src="../js-tools/js-tools-core.js"></script>
+    <script src="../js-tools/layout.js"></script>
+    
+    <title>Example 3. Forms</title>
+</head>
+<body>
+    
+</body>
+<script>
+    //wait for jQ to load
+    $(document).ready(function(){
+
+        //define all the elements that are going to be used
+        
+        let card = new Card("",{background:"gray",size:0});
+        let header = new Header("",{textalign:"center"},"LOGIN");
+        let row = new Row("",{});
+        let email = new InputText("",{background:"gray"},{prefix:"email"});
+        let password = new InputText("",{background:"gray"},{postfix:"password",type:"password"});
+        let spacer = new YSpace("",{},"1em");
+        let submitButton = new Button("",{background:"primary",rounded:"2",size:5},"LOGIN");
+
+        let noAccButton = new Button("",{border:2,bordercolor:"green",text:"white",size:5},"No account yet? <strong>Create!</strong>");
+
+        //adding the header and paragraph to the card
+        card.addElement(header);
+        
+        row.addElement(email,0);
+        row.addElement(password,1);
+
+        card.addElement(row);
+        card.addElement(spacer);
+        card.addElement(submitButton);
+        card.addElement(spacer);
+        card.addElement(noAccButton);
+
+
+        //draw
+        card.append("body");
+
+    })
+</script>
+</html>

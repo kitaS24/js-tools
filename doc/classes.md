@@ -1,0 +1,30 @@
+## layout.js
+
+| class       | constructor()       | setStyle() | append() | addElement() |
+| ----------- | ------------------- | ---------- | -------- | ------------ |
+| Card        | name,style          | style      | selector | element      |
+| Row         | name,style          | style      | selector | element,slot |
+| Alert       | name,style,contence | style      | selector | element      |
+| ButtonGroup | name,style,contence | style      | selector | element      |
+| Text        | name,style,contence | style      | selector | -            |
+| Button      | name,style,contence | style      | selector | -            |
+| Checkbox    | name,style,contence | style      | selector | -            |
+| Toggle      | name,style,contence | style      | selector | -            |
+| InputText   | name,style,contence | style      | selector | -            |
+| Image       | name,style,contence | style      | selector | -            |
+| Spinner     | name,style          | style      | selector | -            |
+| YSpace      | name,style,height   | style      | selector | -            |
+| Br          | name                | -          | selector | -            |
+| Hr          | name,style          | style      | selector | -            |
+"-" - function doesn't exist
+### types
+
+| varable name | type                               |
+| ------------ | ---------------------------------- |
+| name         | string                             |
+| style        | json                               |
+| contence     | string (EXCEPTION: InputText-json) |
+| height       | string                             |
+| selector     | string (css selector)              |
+| element      | Class                              |
+| slot         | int (N)                            |
