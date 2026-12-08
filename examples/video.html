@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../thirdparty/bootstrap.min.css" rel="stylesheet">
+    <script src="../thirdparty/bootstrap.bundle.min.js"></script>
+    <script src="../thirdparty/jquery-3.7.1.js"></script>
+    <script src="../js-tools/js-tools-core.js"></script>
+    <script src="../js-tools/layout.js"></script>
+    
+    <title>Example 6. UI</title>
+</head>
+<body>
+    
+</body>
+<script>
+    //wait for jQ to load
+    $(document).ready(function(){
+
+        //the best way to use this library is to wrap the UI generation code in a class
+        //This way there can be multiple instances of the same element
+        class VideoList{
+            constructor(selector,img,title,d,isFav){
+
+
+                //define all the elements that are going to be used
+                //giving elements names to use then with jQ later
+                let card = new Card("",{size:0});
+                let row = new Row("",{});
+                let thumbnail_img = new Image("img",{},img);
+                let header = new Header3("header",{},title);
+                let description = new Text("description",{},d);
+                let favourite= new Header("fav",{},isFav?"★":"");
+                let space = new YSpace("",{},"16px");
+
+                //adding the header and paragraph to the card
+                row.addElement(thumbnail_img,0);
+                row.addElement(header,1);
+                row.addElement(description,1);
+                row.addElement(favourite,5);
+                card.addElement(row);
+                card.addElement(space);
+
+                //draw and get selectors for the elements
+                let index =layoutJson(card.append(selector));
+
+                $(index.img[0]).css({height:"90px",width:"160px"});
+                
+                
+            
+            }
+
+            
+        }
+
+        class AppBody{
+
+            constructor(element){
+                let card = new Card("",{});
+                let row = new Row("",{});
+                let player = new Card("vid_player",{background:"gray"},"");
+                let feedback = new Card("vid_feedback",{},"");
+                let videos = new Card("vid_vidbar",{},"");
+
+                row.addElement(player,0);
+                row.addElement(feedback,0);
+                row.addElement(videos,1);
+
+                card.addElement(row);
+                
+                let index= layoutJson(card.append(element));
+
+                this.vid = index.vid_player[0];
+                this.feedback = index.vid_feedback[0];
+                this.vidbar = index.vid_vidbar[0];
+
+                $(this.vid).css({width:"100%","aspect-ratio":"16 / 9"});
+
+
+            }
+        }
+
+        class VideoInfo{
+            constructor(element,title,icon,ch_name,rate,comment){
+                let card = new Card("",{});
+
+                let header = new Header2("vid_title",{},title);
+                let info_row = new Row("",{});
+                let info_ratingRow = new Row("",{})
+                let info_icon = new Image("",{rounded:"pill"},icon);
+                let info_channel = new Text("",{},ch_name);
+
+                let info_rating = [];
+                for (let i = 0; i < 5; i++) {
+                    info_rating.push(new Text("rating_star_"+i,{},i<rate?"★":"☆"));
+                    info_ratingRow.addElement(info_rating[i],i);
+                }
+                let description = new Card("",{size:5,rounded:2,background:"gray"});
+                let description_text = new Text("",{},comment);
+
+                card.addElement(header);
+
+                
+
+
+                info_row.addElement(info_icon,0);
+                info_row.addElement(info_channel,1);
+                info_row.addElement(info_ratingRow,1);
+
+                card.addElement(info_row);
+
+                description.addElement(description_text);
+                card.addElement(description);
+
+                this.index =layoutJson(card.append(element));
+
+
+                this.rate = rate;
+
+                for (let i = 0; i < 5; i++) {
+
+                    //console.log(index["rating_star_"+i][0]);
+
+                    $(this.index["rating_star_"+i][0]).click(()=>{
+                        this.rate = i+1;
+                        this.updateRate();
+                    });
+
+                }
+
+            }
+
+            updateRate(){
+                for (let i = 0; i < 5; i++) {
+                    $(this.index["rating_star_"+i][0]).html(i<this.rate?"★":"☆");
+                }
+            }
+        }
+        
+        //add
+
+        let app = new AppBody("body");
+        let x=[];
+        for (let i = 0; i < 20; i++) {
+            x.push(new VideoList(app.vidbar,"https://picsum.photos/160/90","title","info",!(((i*7)&2))));
+        }
+        let info = new VideoInfo(app.feedback,"Title","https://picsum.photos/64","channel name","2","video comment");
+        
+
+    })
+</script>
+</html>

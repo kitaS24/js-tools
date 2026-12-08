@@ -1,7 +1,7 @@
 function layoutJson(arr){
   let x={};
 for (let i = 0; i < arr.length; i++) {
-  if(arr[i][0]!=""){
+  if(arr[i][0]!="" && arr[i]!= undefined){
     x[arr[i][0]]=arr[i][1];
   }
   
@@ -206,6 +206,7 @@ class Card {
     for (let i = 0; i < this.inner.length; i++) {
         ra=ra.concat(this.inner[i].append("#"+u1));
     }
+    ra=ra.concat([[this.name,["#"+u1]]]);
     return ra;
   }
 }
@@ -252,6 +253,7 @@ class Row {
         }
       }
     }
+    ra=ra.concat([[this.name,["#"+u1]]]);
     return ra;
   }
 }
