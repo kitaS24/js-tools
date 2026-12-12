@@ -16,6 +16,12 @@
 | YSpace      | name,style,height   | style      | selector | -            |
 | Br          | name                | -          | selector | -            |
 | Hr          | name,style          | style      | selector | -            |
+| Header      | name,style,contence | style      | selector | -            |
+| Header2     | name,style,contence | style      | selector | -            |
+| Header3     | name,style,contence | style      | selector | -            |
+| Header4     | name,style,contence | style      | selector | -            |
+| Header5     | name,style,contence | style      | selector | -            |
+| Header6     | name,style,contence | style      | selector | -            |
 "-" - function doesn't exist
 ### types
 
