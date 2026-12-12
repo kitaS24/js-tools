@@ -809,3 +809,40 @@ class Header6 {
     }
   }
 }
+class Select {
+
+  constructor(name,st,contence/*JSON!*/) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<select id='"+u1+"'></select>");
+    manageStyle("#"+u1,this.style);
+
+    $("#"+u1).addClass("form-select");
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+
+      let ids=["#"+u1];
+
+      for (let i = 0; i < this.contence.options.length; i++) {
+        let t=createUnique();
+        $("#"+u1).append("<option id='"+t+"'>"+this.contence.options[i]+"</option>");
+        
+        ids.push("#"+t);
+      }
+      return [[this.name,ids]];
+    }
+  }
+}

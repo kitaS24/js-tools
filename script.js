@@ -57,6 +57,7 @@ let alertBody = new Text("alertBody",{},"<strong>This</strong> is an alert!");
 let space = new YSpace("",{},"10em");
 let btng = new ButtonGroup("",{});
 let spinner = new Spinner("",{align:"right"});
+let select = new Select("select1",{},{options:["option1","option2","test1","test2"]});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -78,6 +79,7 @@ app.addElement(btng);
 alert.addElement(alertBody);
 app.addElement(alert);
 app.addElement(spinner);
+app.addElement(select);
 app.addElement(space);
 
 
