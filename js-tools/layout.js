@@ -846,3 +846,54 @@ class Select {
     }
   }
 }
+
+class List  {
+
+  constructor(name,st,contence/*JSON!*/) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    if(this.contence.numbered==true){
+      $(selector).append("<ol id='"+u1+"'></ol>");
+      $("#"+u1).addClass("list-group list-group-numbered");
+    }else{
+      $(selector).append("<ul id='"+u1+"'></ul>");
+      $("#"+u1).addClass("list-group");
+    }
+    if(this.contence.horizontal==true){
+      $("#"+u1).addClass("list-group-horizontal");
+    }
+    if(this.contence.flush==true){
+      $("#"+u1).addClass("list-group-flush");
+    }
+    manageStyle("#"+u1,this.style);
+
+    
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+
+      let ids=["#"+u1];
+
+      for (let i = 0; i < this.contence.elements.length; i++) {
+        let t=createUnique();
+        $("#"+u1).append("<li id='"+t+"'>"+this.contence.elements[i]+"</li>");
+        $("#"+t).addClass("list-group-item");
+
+        ids.push("#"+t);
+      }
+      return [[this.name,ids]];
+    }
+  }
+}

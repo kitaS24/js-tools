@@ -58,6 +58,7 @@ let space = new YSpace("",{},"10em");
 let btng = new ButtonGroup("",{});
 let spinner = new Spinner("",{align:"right"});
 let select = new Select("select1",{},{options:["option1","option2","test1","test2"]});
+let list = new List("",{},{numbered:true,elements:["C++","JavaScript","Bash"]});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -80,6 +81,8 @@ alert.addElement(alertBody);
 app.addElement(alert);
 app.addElement(spinner);
 app.addElement(select);
+app.addElement(space);
+app.addElement(list);
 app.addElement(space);
 
 
