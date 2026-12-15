@@ -24,17 +24,18 @@
 | Header6     | name,style,contence     | style      | selector | -            |
 | Select      | name,style,contenceJSON | style      | selector | -            |
 | List        | name,style,contenceJSON | style      | selector | -            |
+| Table       | name,style,contenceJSON | style      | selector | -            |
 "-" - function doesn't exist
 ### types
 
-| varable name | type                               |                                                                                              |
-| ------------ | ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| name         | string                             |                                                                                              |
-| style        | json                               |                                                                                              |
-| contence     | string (EXCEPTION: InputText-json) |                                                                                              |
-| height       | string                             |                                                                                              |
-| selector     | string (css selector)              |                                                                                              |
-| element      | Class                              |                                                                                              |
-| slot         | int (N)                            |                                                                                              |
-| contenceJSON | JSON                               | (for Select:`{options:[]}`;for List:`{numbered:true,horizontal:true,flush:true,options:[]}`) |
+| varable name | type                               |                                                                                                                              |
+| ------------ | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| name         | string                             |                                                                                                                              |
+| style        | json                               |                                                                                                                              |
+| contence     | string (EXCEPTION: InputText-json) |                                                                                                                              |
+| height       | string                             |                                                                                                                              |
+| selector     | string (css selector)              |                                                                                                                              |
+| element      | Class                              |                                                                                                                              |
+| slot         | int (N)                            |                                                                                                                              |
+| contenceJSON | JSON                               | (for Select:`{options:[]}`;for List:`{numbered:true,horizontal:true,flush:true,elements:[]}`;for Table:`{elements:[[],[]]}`) |
 

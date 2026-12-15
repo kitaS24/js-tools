@@ -59,6 +59,7 @@ let btng = new ButtonGroup("",{});
 let spinner = new Spinner("",{align:"right"});
 let select = new Select("select1",{},{options:["option1","option2","test1","test2"]});
 let list = new List("",{},{numbered:true,elements:["C++","JavaScript","Bash"]});
+let table = new Table("table",{select:true},{elements:[[1,2,3],[4,5,6],[7,8,9],["#",0,"*"]]});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -83,6 +84,7 @@ app.addElement(spinner);
 app.addElement(select);
 app.addElement(space);
 app.addElement(list);
+app.addElement(table);
 app.addElement(space);
 
 

@@ -177,6 +177,23 @@ function manageStyle(sel,style,type){
       if(style.textalign=="center"){
         $(sel).addClass("text-center");
       }
+
+      if(type=="table"){
+        if(style.striped==true){
+          $(sel).addClass("table-striped");
+        }
+        if(style.border==true){
+          $(sel).addClass("table-bordered");
+        }
+        if(style.hover==true){
+          $(sel).addClass("table-hover");
+        }
+      }
+      if(type=="table-head"){
+        if(style.select==true){
+          $(sel).addClass("table-success");
+        }
+      }
 }
 
 
@@ -893,6 +910,63 @@ class List  {
 
         ids.push("#"+t);
       }
+      return [[this.name,ids]];
+    }
+  }
+}
+
+class Table  {
+
+  constructor(name,st,contence/*JSON!*/) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<table id='"+u1+"'></table>");
+    $("#"+u1).addClass("table");
+    
+    if(this.contence.horizontal==true){
+      $("#"+u1).addClass("list-group-horizontal");
+    }
+    if(this.contence.flush==true){
+      $("#"+u1).addClass("list-group-flush");
+    }
+    manageStyle("#"+u1,this.style,"table");
+
+    
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+
+      let ids=["#"+u1];
+
+      for (let i = 0; i < this.contence.elements.length; i++) {
+        let t0=createUnique();
+        if(i==0){
+          $("#"+u1).append("<thead><tr id='"+t0+"'></tr></thead><tbody>");
+          manageStyle("#"+t0,this.style,"table-head");
+        }else{
+          $("#"+u1).append("<tr id='"+t0+"'></tr>");
+        }
+        for (let j = 0; j < this.contence.elements[i].length; j++) {
+          let t=createUnique();
+          $("#"+t0).append("<th id='"+t+"'>"+this.contence.elements[i][j]+"</th>");
+          ids.push("#"+t);
+        }
+
+        
+      }
+      $("#"+u1).append("</tbody>");
       return [[this.name,ids]];
     }
   }
