@@ -971,3 +971,75 @@ class Table  {
     }
   }
 }
+
+class Span {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<span id='"+u1+"'></span>");
+    manageStyle("#"+u1,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence);
+      return [[this.name,["#"+u1]]];
+    }
+  }
+}
+
+
+class DropdownButton  {
+
+  constructor(name,st,contence/*JSON!*/) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    let b1=createUnique();
+    $(selector).append("<button type='button' id='"+b1+"' data-bs-toggle='dropdown'>"+this.contence.title+"</button>");
+    $(selector).append("<ul id='"+u1+"'></ul>");
+    $("#"+u1).addClass("dropdown-menu");
+    $("#"+b1).addClass("btn dropdown-toggle");
+
+    manageStyle("#"+u1,this.style);
+
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+
+      let ids=["#"+b1];
+
+      for (let i = 0; i < this.contence.elements.length; i++) {
+        let t=createUnique();
+        $("#"+u1).append("<li id='"+t+"'>"+this.contence.elements[i]+"</li>");
+        $("#"+t).addClass("dropdown-item");
+
+        ids.push("#"+t);
+      }
+      return [[this.name,ids]];
+    }
+  }
+}

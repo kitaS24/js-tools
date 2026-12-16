@@ -60,6 +60,9 @@ let spinner = new Spinner("",{align:"right"});
 let select = new Select("select1",{},{options:["option1","option2","test1","test2"]});
 let list = new List("",{},{numbered:true,elements:["C++","JavaScript","Bash"]});
 let table = new Table("table",{select:true},{elements:[[1,2,3],[4,5,6],[7,8,9],["#",0,"*"]]});
+
+let span = new Span("",{background:"red"},"Hello");
+let dropdown = new DropdownButton("",{},{title:"dropdown",elements:["C++","JavaScript","Bash"]});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -87,6 +90,10 @@ app.addElement(list);
 app.addElement(table);
 app.addElement(space);
 
+app.addElement(span);
+app.addElement(span);
+app.addElement(dropdown);
+
 
 
 //draw
@@ -94,4 +101,6 @@ let index=layoutJson(app.append("body"));
 app.append("body")
 app.append("body")
 console.log(index);
+
+
  });

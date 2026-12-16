@@ -87,15 +87,10 @@
 
                 let header = new Header2("vid_title",{},title);
                 let info_row = new Row("",{});
-                let info_ratingRow = new Row("",{})
                 let info_icon = new Image("",{rounded:"pill"},icon);
                 let info_channel = new Text("",{},ch_name);
 
-                let info_rating = [];
-                for (let i = 0; i < 5; i++) {
-                    info_rating.push(new Text("rating_star_"+i,{},i<rate?"★":"☆"));
-                    info_ratingRow.addElement(info_rating[i],i);
-                }
+                
                 let description = new Card("",{size:5,rounded:2,background:"gray"});
                 let description_text = new Text("",{},comment);
 
@@ -106,7 +101,13 @@
 
                 info_row.addElement(info_icon,0);
                 info_row.addElement(info_channel,1);
-                info_row.addElement(info_ratingRow,1);
+                
+                let info_rating = [];
+                for (let i = 0; i < 5; i++) {
+                    info_rating.push(new Span("rating_star_"+i,{},i<rate?"★ ":"☆ "));
+                    info_row.addElement(info_rating[i],1);
+                }
+                
 
                 card.addElement(info_row);
 
@@ -133,7 +134,7 @@
 
             updateRate(){
                 for (let i = 0; i < 5; i++) {
-                    $(this.index["rating_star_"+i][0]).html(i<this.rate?"★":"☆");
+                    $(this.index["rating_star_"+i][0]).html(i<this.rate?"★ ":"☆ ");
                 }
             }
         }
