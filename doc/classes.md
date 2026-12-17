@@ -27,6 +27,7 @@
 | Table          | name,style,contenceJSON | style      | selector | -            |
 | Span           | name,style,contence     | style      | selector | -            |
 | DropdownButton | name,style,contenceJSON | style      | selector | -            |
+| Tabs           | name,style,contenceJSON | style      | selector | -            |
 "-" - function doesn't exist
 ### types
 
@@ -50,3 +51,4 @@
 | List           | `{numbered:true,horizontal:true,flush:true,elements:[]}` |
 | Table          | `{elements:[[],[]]}`                                     |
 | DropdownButton | `{title:"",elements:[]}`                                 |
+| Tabs           | `{elements:[]}`                                          |

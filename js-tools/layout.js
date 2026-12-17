@@ -1043,3 +1043,68 @@ class DropdownButton  {
     }
   }
 }
+
+class Tabs  {
+
+  constructor(name,st,contence/*JSON!*/) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<ul id='"+u1+"'></ul>");
+    $("#"+u1).addClass("nav nav-tabs");
+
+    manageStyle("#"+u1,this.style);
+
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+
+      let ids=["#"+u1];
+
+
+      for (let i = 0; i < this.contence.elements.length; i++) {
+        let t=createUnique();
+        $(selector).append("<div id='"+t+"'></div>");
+        if(i!=0){$("#"+t).hide();}
+        ids.push("#"+t);
+      }
+
+      for (let i = 0; i < this.contence.elements.length; i++) {
+        let t=createUnique();
+        let t1=createUnique();
+        $("#"+u1).append("<li id='"+t+"'></li>");
+        $("#"+t).addClass("nav-item");
+
+        $("#"+t).append("<button id='"+t1+"'>"+this.contence.elements[i]+"</button>");
+        $("#"+t1).addClass("nav-link");
+
+
+        $(selector).append("<ul id='"+u1+"'></ul>");
+        $("#"+t1).click(()=>{
+          for (let j = 0; j < ids.length; j++) {
+            if(i==j){
+              $(ids[i+1]).show();
+            }else{
+              $(ids[j+1]).hide();
+            }
+          }
+          
+        });
+
+        
+      }
+      return [[this.name,ids]];
+    }
+  }
+}
