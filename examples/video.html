@@ -45,7 +45,7 @@
                 //draw and get selectors for the elements
                 let index =layoutJson(card.append(selector));
 
-                $(index.img[0]).css({height:"90px",width:"160px"});
+                $(index.img.main).css({height:"90px",width:"160px"});
                 
                 
             
@@ -71,9 +71,9 @@
                 
                 let index= layoutJson(card.append(element));
 
-                this.vid = index.vid_player[0];
-                this.feedback = index.vid_feedback[0];
-                this.vidbar = index.vid_vidbar[0];
+                this.vid = index.vid_player.main;
+                this.feedback = index.vid_feedback.main;
+                this.vidbar = index.vid_vidbar.main;
 
                 $(this.vid).css({width:"100%","aspect-ratio":"16 / 9"});
 
@@ -123,7 +123,7 @@
 
                     //console.log(index["rating_star_"+i][0]);
 
-                    $(this.index["rating_star_"+i][0]).click(()=>{
+                    $(this.index["rating_star_"+i].main).click(()=>{
                         this.rate = i+1;
                         this.updateRate();
                     });
@@ -134,7 +134,7 @@
 
             updateRate(){
                 for (let i = 0; i < 5; i++) {
-                    $(this.index["rating_star_"+i][0]).html(i<this.rate?"★ ":"☆ ");
+                    $(this.index["rating_star_"+i].main).html(i<this.rate?"★ ":"☆ ");
                 }
             }
         }

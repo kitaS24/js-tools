@@ -107,8 +107,8 @@ app.append("body")
 app.append("body")
 console.log(index);
 
-for (let i = 1; i < index.tabs1.length; i++) {
-    $(index.tabs1[i]).html("this is tab #"+i);
+for (let i = 0; i < index.tabs1.elements.length; i++) {
+    $(index.tabs1.elements[i]).html("this is tab #"+(i+1));
     
 }
 

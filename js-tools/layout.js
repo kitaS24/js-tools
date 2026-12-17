@@ -223,7 +223,7 @@ class Card {
     for (let i = 0; i < this.inner.length; i++) {
         ra=ra.concat(this.inner[i].append("#"+u1));
     }
-    ra=ra.concat([[this.name,["#"+u1]]]);
+    ra=ra.concat([[this.name,{main:"#"+u1}]]);
     return ra;
   }
 }
@@ -270,7 +270,7 @@ class Row {
         }
       }
     }
-    ra=ra.concat([[this.name,["#"+u1]]]);
+    ra=ra.concat([[this.name,{main:"#"+u1}]]);
     return ra;
   }
 }
@@ -298,7 +298,7 @@ class Text {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -327,7 +327,7 @@ class Button {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -369,7 +369,7 @@ class Checkbox {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u2).html(this.contence);
-      return [[this.name,["#"+u1,"#"+u2]]];
+      return [[this.name,{main:"#"+u1,label:"#"+u2}]];
     }
   }
 }
@@ -411,7 +411,7 @@ class Toggle {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u2).html(this.contence);
-      return [[this.name,["#"+u1,"#"+u2]]];
+      return [[this.name,{main:"#"+u1,label:"#"+u2}]];
     }
   }
 }
@@ -471,7 +471,7 @@ class InputText {
       }else{
         $("#"+u3).html(this.contence.postfix);
       }
-      return [[this.name,["#"+u1,"#"+u2,"#"+u3]]];
+      return [[this.name,{prefix:"#"+u1,main:"#"+u2,postfix:"#"+u3}]];
     }
   }
 }
@@ -499,7 +499,7 @@ class Image {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).attr("src",this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -513,7 +513,7 @@ class Br {
 
   append(selector){
     $(selector).append("<br>");
-    return [["",[]]];
+    return [["",{}]];
   }
 }
 
@@ -533,7 +533,7 @@ class Hr {
 
   append(selector){
     $(selector).append("<hr>");
-    return [["",[]]];
+    return [["",{}]];
   }
 }
 
@@ -599,7 +599,7 @@ class YSpace {
     let u1=createUnique();
     $(selector).append("<div id='"+u1+"'></div>");
     $("#"+u1).css({"height":this.contence});
-    return [[this.name,["#"+u1]]];
+    return [[this.name,{main:"#"+u1}]];
   }
 }
 
@@ -659,7 +659,7 @@ class Spinner {
     $(selector).append("<div id='"+u1+"'></div>");
     manageStyle("#"+u1,this.style);
     $("#"+u1).addClass("spinner-border");
-    return [[this.name,["#"+u1]]];
+    return [[this.name,{main:"#"+u1}]];
   }
 }
 
@@ -686,7 +686,7 @@ class Header {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -714,7 +714,7 @@ class Header2 {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -741,7 +741,7 @@ class Header3 {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -768,7 +768,7 @@ class Header4 {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -795,7 +795,7 @@ class Header5 {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -822,7 +822,7 @@ class Header6 {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -851,7 +851,7 @@ class Select {
     //this is a leaf node
     if(this.contence !=undefined){
 
-      let ids=["#"+u1];
+      let ids=[];
 
       for (let i = 0; i < this.contence.options.length; i++) {
         let t=createUnique();
@@ -859,7 +859,7 @@ class Select {
         
         ids.push("#"+t);
       }
-      return [[this.name,ids]];
+      return [[this.name,{main:"#"+u1,elements:ids}]];
     }
   }
 }
@@ -901,7 +901,7 @@ class List  {
     //this is a leaf node
     if(this.contence !=undefined){
 
-      let ids=["#"+u1];
+      let ids=[];
 
       for (let i = 0; i < this.contence.elements.length; i++) {
         let t=createUnique();
@@ -910,7 +910,7 @@ class List  {
 
         ids.push("#"+t);
       }
-      return [[this.name,ids]];
+      return [[this.name,{main:"#"+u1,elements:ids}]];
     }
   }
 }
@@ -948,7 +948,7 @@ class Table  {
     //this is a leaf node
     if(this.contence !=undefined){
 
-      let ids=["#"+u1];
+      let ids=[];
 
       for (let i = 0; i < this.contence.elements.length; i++) {
         let t0=createUnique();
@@ -967,7 +967,7 @@ class Table  {
         
       }
       $("#"+u1).append("</tbody>");
-      return [[this.name,ids]];
+      return [[this.name,{main:"#"+u1,elements:ids}]];
     }
   }
 }
@@ -995,7 +995,7 @@ class Span {
     //this is a leaf node
     if(this.contence !=undefined){
       $("#"+u1).html(this.contence);
-      return [[this.name,["#"+u1]]];
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }
@@ -1039,7 +1039,7 @@ class DropdownButton  {
 
         ids.push("#"+t);
       }
-      return [[this.name,ids]];
+      return [[this.name,{main:"#"+b1,elements:ids}]];
     }
   }
 }
@@ -1070,7 +1070,7 @@ class Tabs  {
     //this is a leaf node
     if(this.contence !=undefined){
 
-      let ids=["#"+u1];
+      let ids=[];
 
 
       for (let i = 0; i < this.contence.elements.length; i++) {
@@ -1094,9 +1094,9 @@ class Tabs  {
         $("#"+t1).click(()=>{
           for (let j = 0; j < ids.length; j++) {
             if(i==j){
-              $(ids[i+1]).show();
+              $(ids[i]).show();
             }else{
-              $(ids[j+1]).hide();
+              $(ids[j]).hide();
             }
           }
           
@@ -1104,7 +1104,7 @@ class Tabs  {
 
         
       }
-      return [[this.name,ids]];
+      return [[this.name,{main:"#"+u1,elements:ids}]];
     }
   }
 }

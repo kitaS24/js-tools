@@ -47,13 +47,13 @@
                 //draw and get selectors for the elements
                 let index =layoutJson(card.append(selector));
 
-                $(index.increment[0]).click(()=>{
+                $(index.increment.main).click(()=>{
                     this.count++;
-                    $(index.counter[0]).html(this.count);
+                    $(index.counter.main).html(this.count);
                 });
-                $(index.decrement[0]).click(()=>{
+                $(index.decrement.main).click(()=>{
                     this.count--;
-                    $(index.counter[0]).html(this.count);
+                    $(index.counter.main).html(this.count);
                 });
             }
 

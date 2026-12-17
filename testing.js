@@ -73,14 +73,14 @@ $(document).ready(function(){
     index=layoutJson(menu.append("#a"));
 
     //setTimeout(function x(){
-    $(index.start[0]).click(function a(){
+    $(index.start.main).click(function a(){
         let j={};
-        if($(index.ch_size[0]).is(":checked")){j.size=true;}
-        if($(index.ch_background[0]).is(":checked")){j.bg=true;}
-        if($(index.ch_text[0]).is(":checked")){j.text=true;}
-        if($(index.ch_border[0]).is(":checked")){j.border=true;}
-        if($(index.ch_bordercolor[0]).is(":checked")){j.bc=true;}
-        if($(index.ch_rounded[0]).is(":checked")){j.round=true;}
+        if($(index.ch_size.main).is(":checked")){j.size=true;}
+        if($(index.ch_background.main).is(":checked")){j.bg=true;}
+        if($(index.ch_text.main).is(":checked")){j.text=true;}
+        if($(index.ch_border.main).is(":checked")){j.border=true;}
+        if($(index.ch_bordercolor.main).is(":checked")){j.bc=true;}
+        if($(index.ch_rounded.main).is(":checked")){j.round=true;}
     
         $("#b").html("");
         cssTester(j);

@@ -39,9 +39,9 @@
         //draw and get selectors for the elements
         let index =layoutJson(card.append("body"));
 
-        $(index.button[0]).click(function a(){
+        $(index.button.main).click(function a(){
             count++;
-            $(index.counter[0]).html(count);
+            $(index.counter.main).html(count);
         });
         //
 
