@@ -66,6 +66,8 @@ let dropdown = new DropdownButton("",{},{title:"dropdown",elements:["C++","JavaS
 let dropdown2 = new DropdownButton("",{},{title:"2nd dropdown",elements:["A","B","C"]});
 
 let tabs = new Tabs("tabs1",{},{elements:["Tab 1","Tab 2","Tab 3"]});
+
+let progress = new Progress("p1",{background:"red"},35);
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -98,6 +100,7 @@ app.addElement(span);
 app.addElement(dropdown);
 app.addElement(dropdown2);
 app.addElement(tabs);
+app.addElement(progress);
 
 
 

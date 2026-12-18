@@ -1108,3 +1108,42 @@ class Tabs  {
     }
   }
 }
+
+class Progress {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    if(this.style.element==undefined){this.style.element={};}
+    let u1=createUnique();
+    let u2=createUnique();
+    $(selector).append("<div id='"+u1+"'></div>");
+    $("#"+u1).addClass("progress");
+
+    $("#"+u1).append("<div id='"+u2+"'></div>");
+    if(this.style.element.striped==true){
+      $("#"+u2).addClass("progress-bar progress-bar-striped progress-bar-animated");
+    }else{
+      $("#"+u2).addClass("progress-bar");
+    }
+
+    manageStyle("#"+u2,this.style);
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u2).css({width:this.contence+"%"});
+      return [[this.name,{main:"#"+u2,outer:"#"+u1}]];
+    }
+  }
+}

@@ -28,6 +28,7 @@
 | Span           | name,style,contence     | style      | selector | -            |
 | DropdownButton | name,style,contenceJSON | style      | selector | -            |
 | Tabs           | name,style,contenceJSON | style      | selector | -            |
+| Progress       | name,style,progress     | style      | selector | -            |
 "-" - function doesn't exist
 ### types
 
@@ -41,6 +42,7 @@
 | element      | Class                              |
 | slot         | int (N)                            |
 | contenceJSON | JSON                               |
+| progress     | int (0-100)                        |
 
 
 ### contenceJSON 
