@@ -130,8 +130,10 @@ function manageStyle(sel,style,type){
       if(type=="button"){
         if(buttoncol.def[style.background]!=undefined){
             $(sel).addClass(buttoncol.def[style.background]);
-            $(sel).addClass(col[style.background]);
-        }else{
+            /*if(!(style.border >0)){
+              $(sel).addClass(col[style.background]);
+            }*/
+          }else{
             $(sel).css({"background-color":style.background});
         }
       }else{
@@ -146,19 +148,26 @@ function manageStyle(sel,style,type){
         }
       }
     }
-
+    //if(!(style.border >0 && type=="button")){
     if(textcol[style.text]!=undefined){
           $(sel).addClass(textcol[style.text]);
       }else{
           $(sel).css({"background-color":style.text});
       }
+    //}
 
     if(style.border >0){
+      if(type=="button"){
+        if(buttoncol.outline[style.bordercolor]!=undefined){
+            $(sel).addClass(buttoncol.outline[style.bordercolor]);
+          }
+      }else{
       $(sel).addClass("border");
         $(sel).addClass("border-"+style.border);
         if(bordercol[style.bordercolor]!=undefined){
             $(sel).addClass(bordercol[style.bordercolor]);
         }
+      }
     }
     if(style.rounded >0){
         $(sel).addClass("rounded-"+style.rounded);
