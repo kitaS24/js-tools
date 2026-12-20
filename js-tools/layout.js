@@ -120,6 +120,23 @@ function manageStyle(sel,style,type){
         "info":"border-info"
     };
 
+    let linkStyle={
+      "blue":"link-primary",
+        "green":"link-success",
+        "cyan":"link-info",
+        "yellow":"link-warning",
+        "red":"link-danger",
+        "gray":"link-secondary",
+        "black":"link-dark",
+        "white":"link-light",
+
+        "primary":"link-primary",
+        "success":"link-success",
+        "warning":"link-warning",
+        "danger":"link-danger",
+        "info":"link-info"
+    };
+
     let align={/*"left":"position-absolute start-0",*/
       "center":"text-center"
       /*"right":"position-absolute end-0"*/
@@ -149,11 +166,17 @@ function manageStyle(sel,style,type){
       }
     }
     //if(!(style.border >0 && type=="button")){
+    if(type=="link"){
+      if(linkStyle[style.text]!=undefined){
+          $(sel).addClass(linkStyle[style.text]);
+      }
+    }else{
     if(textcol[style.text]!=undefined){
           $(sel).addClass(textcol[style.text]);
       }else{
           $(sel).css({"background-color":style.text});
       }
+    }
     //}
 
     if(style.border >0){
@@ -332,6 +355,7 @@ class Button {
     $(selector).append("<button id='"+u1+"'></button><br>");
     manageStyle("#"+u1,this.style,"button");
     $("#"+u1).addClass("btn");
+    $("#"+u1).attr("type","button");
     
     //this is a leaf node
     if(this.contence !=undefined){
@@ -1153,6 +1177,36 @@ class Progress {
     if(this.contence !=undefined){
       $("#"+u2).css({width:this.contence+"%"});
       return [[this.name,{main:"#"+u2,outer:"#"+u1}]];
+    }
+  }
+}
+
+class Link {
+
+  constructor(name,st,contence) {
+    //this.inner=[];
+    this.name = name;
+    this.contence = contence;
+    if(st!=undefined){
+      this.style=st;
+    }
+  }
+
+  setStyle(json){
+    this.style=json;
+  }
+
+  append(selector){
+    let u1=createUnique();
+    $(selector).append("<a id='"+u1+"'></a>");
+    manageStyle("#"+u1,this.style,"link");
+    $("#"+u1).addClass("link");
+    
+    //this is a leaf node
+    if(this.contence !=undefined){
+      $("#"+u1).html(this.contence.html);
+      $("#"+u1).attr("href",this.contence.href);
+      return [[this.name,{main:"#"+u1}]];
     }
   }
 }

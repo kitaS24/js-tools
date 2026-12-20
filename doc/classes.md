@@ -29,6 +29,7 @@
 | DropdownButton | name,style,contenceJSON | style      | selector | -            |
 | Tabs           | name,style,contenceJSON | style      | selector | -            |
 | Progress       | name,style,progress     | style      | selector | -            |
+| Link           | name,style,contenceJSON | style      | selector | -            |
 "-" - function doesn't exist
 ### types
 
@@ -45,6 +46,7 @@
 | progress     | int (0-100)                        |
 
 
+
 ### contenceJSON 
 
 | Class          | JSON                                                     |
@@ -54,3 +56,4 @@
 | Table          | `{elements:[[],[]]}`                                     |
 | DropdownButton | `{title:"",elements:[]}`                                 |
 | Tabs           | `{elements:[]}`                                          |
+| Link           | `{html:"",href:""}`                                      |

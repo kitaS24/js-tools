@@ -68,6 +68,8 @@ let dropdown2 = new DropdownButton("",{},{title:"2nd dropdown",elements:["A","B"
 let tabs = new Tabs("tabs1",{},{elements:["Tab 1","Tab 2","Tab 3"]});
 
 let progress = new Progress("p1",{background:"red"},35);
+
+let link = new Link("",{text:"red"},{html:"Hello, world!",href:"http://example.com"});
 app.addElement(rows1);
 app.addElement(rows2);
 rows1.addElement(text[0],0);
@@ -101,6 +103,7 @@ app.addElement(dropdown);
 app.addElement(dropdown2);
 app.addElement(tabs);
 app.addElement(progress);
+app.addElement(link);
 
 
 
